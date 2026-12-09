@@ -18,6 +18,8 @@ def main():
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
+    if out.read_text(encoding="utf-8") != LINE:
+        raise ValueError("read-back mismatch on %s" % out)
     print("wrote %d chars to %s" % (len(LINE), out))
 
 
